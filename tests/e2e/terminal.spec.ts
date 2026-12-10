@@ -86,3 +86,29 @@ test("provider failure leaves a labelled empty market, and mobile view fits hori
     true,
   );
 });
+
+test("mobile picker saves pairs, restores them on reload and returns focus", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await fixtures(page);
+  await page.goto("/");
+  const toggle = page.locator(".picker-toggle");
+  const save = page.getByRole("button", { name: "Save pair to watchlist" });
+  await expect(page.getByRole("heading", { name: "BTC / USDT" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Market watch" })).toBeHidden();
+  await save.click();
+  await expect(save).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(save).toHaveAttribute("aria-pressed", "true");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("button", { name: "Watchlist 1" }).click();
+  await expect(page.locator(".market-row")).toHaveCount(1);
+  await page.getByLabel("Search pairs").fill("BTC / USDT");
+  await page.locator(".market-row").click();
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await save.click();
+  await toggle.click();
+  await expect(page.getByText("Save a pair from the chart header.")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});

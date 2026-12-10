@@ -90,13 +90,6 @@ h1 em {
   color: var(--muted);
   font-weight: 400;
 }
-.kicker {
-  font-family: monospace;
-  letter-spacing: 0.12em;
-  font-size: 0.7rem;
-  color: var(--mint);
-  margin-bottom: 0.4rem;
-}
 .quote {
   text-align: right;
   font-family: ui-monospace, monospace;
@@ -314,7 +307,7 @@ aside > p {
   }
   .market-scroll {
     min-height: 0;
-    max-height: 9rem;
+    max-height: min(42vh, 20rem);
   }
   .market-controls {
     grid-template-columns: 1fr auto;
@@ -337,5 +330,90 @@ aside > p {
   }
   .quote strong {
     font-size: 1.15rem;
+  }
+}
+
+/* Keep controls reachable without shrinking the chart on compact screens. */
+.nav-actions,
+.instrument,
+.market-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.nav-actions > span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.picker-toggle {
+  display: none;
+}
+.instrument h1 {
+  overflow-wrap: anywhere;
+}
+.favorite {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0;
+  font-size: 1.2rem;
+  color: var(--mint);
+}
+.market-filters {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0.75rem 0.8rem 0;
+}
+.market-filters button {
+  flex: 1;
+  min-height: 2.25rem;
+  white-space: nowrap;
+}
+.market-filters span {
+  font-variant-numeric: tabular-nums;
+  margin-inline-start: 0.25rem;
+}
+.detail-grid {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (min-width: 1180px) {
+  .detail-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .market-picker:not(.is-open) {
+    display: none;
+  }
+  .picker-toggle {
+    display: inline-block;
+    min-height: 44px;
+  }
+  .nav-actions > span {
+    display: none;
+  }
+  .market-row,
+  .market-controls input,
+  .market-controls select,
+  .favorite {
+    min-height: 44px;
+  }
+  .favorite {
+    width: 44px;
+  }
+  .instrument,
+  .quote-head {
+    gap: 0.45rem;
+  }
+  .quote-head h1 em {
+    white-space: nowrap;
+  }
+  .detail-grid {
+    gap: 0.8rem;
   }
 }
