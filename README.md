@@ -4,7 +4,9 @@ A read-only Binance Spot workstation for exploring USDT pairs, inspecting quoted
 
 ![Cipher Terminal showing BTC/USDT candles, market watch and live depth](docs/terminal.png)
 
-The screenshot records a live browser session on December 10, 2026 at 00:33 UTC. Its prices and rankings are historical.
+The screenshot records a live browser session on December 10, 2026. Its prices and rankings are historical.
+
+Use the star next to a chart symbol to save it, then select **Watchlist** in Market watch. Saved pairs are stored in the current browser. On compact screens, **Browse markets** opens the picker and choosing a pair returns you to the chart.
 
 ## Run locally
 
